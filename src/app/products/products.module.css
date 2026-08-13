@@ -1,0 +1,262 @@
+/* =========================================
+   PRODUCTS MODULE (Creative / Non-Rectangular)
+   ========================================= */
+
+.pageHero {
+  position: relative;
+  width: 100%;
+  height: 90vh;
+  min-height: 700px;
+  overflow: hidden;
+  clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+  margin-bottom: 80px;
+}
+
+.heroImage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.05);
+  animation: slowZoom 20s ease-out infinite alternate;
+}
+
+@keyframes slowZoom {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.1); }
+}
+
+.heroOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    rgba(11, 31, 58, 0.4) 0%,
+    rgba(11, 31, 58, 0.8) 100%
+  );
+}
+
+.heroContent {
+  position: absolute;
+  bottom: 20%;
+  left: 8%;
+  z-index: 10;
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--font-body), var(--font-body-stack);
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin-bottom: 24px;
+}
+
+.labelLine {
+  width: 60px;
+  height: 1px;
+  background: var(--color-gold);
+}
+
+.heroTitle {
+  font-family: var(--font-heading), var(--font-heading-stack);
+  font-size: clamp(3.5rem, 8vw, 7rem);
+  font-weight: 300;
+  color: var(--color-ivory);
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.italic {
+  font-style: italic;
+  font-weight: 200;
+  color: var(--color-gold);
+}
+
+/* --- Services List (Dimensional Overlap) --- */
+.servicesList {
+  max-width: 1400px;
+  margin: 0 auto 160px;
+  padding: 0 40px;
+}
+
+.serviceRow {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 600px;
+}
+
+.serviceImageWrap {
+  width: 60%;
+  position: relative;
+}
+
+.serviceImage {
+  width: 100%;
+  height: 600px;
+  object-fit: cover;
+  border-radius: 400px 400px 0 0; /* Arched Window look */
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+}
+
+.serviceContent {
+  position: absolute;
+  right: 0;
+  width: 50%;
+  background: rgba(11, 31, 58, 0.7);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 80px 60px;
+  border-radius: 0 80px 0 80px; /* Geometric leaf shape */
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.2);
+  z-index: 2;
+  transform: translateY(40px);
+}
+
+.serviceNum {
+  font-family: var(--font-heading), var(--font-heading-stack);
+  font-size: 1.2rem;
+  color: var(--color-gold);
+  display: block;
+  margin-bottom: 24px;
+}
+
+.serviceName {
+  font-family: var(--font-heading), var(--font-heading-stack);
+  font-size: 3rem;
+  font-weight: 300;
+  color: var(--color-white);
+  margin-bottom: 24px;
+  line-height: 1.1;
+}
+
+.serviceDesc {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 300;
+}
+
+@media (max-width: 900px) {
+  .serviceRow {
+    flex-direction: column;
+  }
+  .serviceImageWrap {
+    width: 100%;
+  }
+  .serviceContent {
+    position: relative;
+    width: 90%;
+    right: auto;
+    margin-top: -100px;
+    padding: 40px 30px;
+  }
+}
+
+/* --- Approach Section (Diagonal Slice) --- */
+.approachSection {
+  background: var(--color-ivory);
+  padding: 180px 40px;
+  position: relative;
+  overflow: hidden;
+  clip-path: polygon(0 8vw, 100% 0, 100% calc(100% - 8vw), 0 100%);
+  margin-bottom: 120px;
+}
+
+.approachInner {
+  max-width: 1000px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.approachLabel {
+  display: inline-block;
+  font-family: var(--font-body), var(--font-body-stack);
+  font-size: 0.8rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin-bottom: 40px;
+}
+
+.approachText {
+  font-family: var(--font-heading), var(--font-heading-stack);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 300;
+  color: var(--color-navy);
+  line-height: 1.3;
+}
+
+/* --- Feature Grid (Staggered Arches) --- */
+.featureGrid {
+  max-width: 1400px;
+  margin: 0 auto 160px;
+  padding: 0 40px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+
+.featureCard {
+  display: flex;
+  flex-direction: column;
+}
+
+.featureCard:nth-child(2) {
+  transform: translateY(80px); /* Masonry stagger */
+}
+
+.featureImageWrap {
+  width: 100%;
+  margin-bottom: 32px;
+  overflow: hidden;
+  border-radius: 200px 200px 0 0; /* Arched tops */
+}
+
+.featureImage {
+  width: 100%;
+  height: 500px;
+  object-fit: cover;
+  transition: transform 0.8s ease;
+}
+
+.featureCard:hover .featureImage {
+  transform: scale(1.08);
+}
+
+.featureTitle {
+  font-family: var(--font-heading), var(--font-heading-stack);
+  font-size: 1.8rem;
+  font-weight: 300;
+  color: var(--color-ivory);
+  margin-bottom: 16px;
+}
+
+.featureDesc {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: rgba(245, 242, 234, 0.6);
+  font-weight: 300;
+}
+
+@media (max-width: 900px) {
+  .featureGrid {
+    grid-template-columns: 1fr;
+    gap: 80px;
+  }
+  .featureCard:nth-child(2) {
+    transform: translateY(0);
+  }
+}
+
+

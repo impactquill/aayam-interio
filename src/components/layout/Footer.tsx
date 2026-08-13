@@ -5,6 +5,16 @@ import styles from "./Footer.module.css";
 export default function Footer() {
   return (
     <footer className={styles.footer}>
+      <div className={styles.watermark}>AAYAM</div>
+      
+      <div className={styles.ctaContainer}>
+        <h2 className={styles.ctaText}>Ready to redefine your space?</h2>
+        <Link href="/contact" className={styles.ctaButton}>
+          Start Project
+          <span className={styles.ctaArrow}>→</span>
+        </Link>
+      </div>
+
       <div className={styles.upper}>
         <div className={styles.brand}>
           <div className={styles.logo}>
@@ -46,7 +56,13 @@ export default function Footer() {
           <div className={styles.colTitle}>Get In Touch</div>
           <a href="mailto:teams@aayaminterio.com" className={styles.link}>teams@aayaminterio.com</a>
           <a href="tel:+918104544368" className={styles.link}>+91 810 4544 368</a>
-
+          
+          <div className={styles.addressBlock}>
+            Mumbai Headquarters<br />
+            14th Floor, Skyline Tower<br />
+            Bandra Kurla Complex<br />
+            Mumbai 400051
+          </div>
         </div>
       </div>
 
@@ -54,7 +70,10 @@ export default function Footer() {
         <span className={styles.copy}>
           &copy; {new Date().getFullYear()} AAYAM INTERIO. All rights reserved.
         </span>
-        <span className={styles.copy}>Crafted with intention.</span>
+        <div className={styles.legalLinks}>
+          <Link href="/privacy" className={styles.legalLink}>Privacy Policy</Link>
+          <Link href="/terms" className={styles.legalLink}>Terms of Service</Link>
+        </div>
       </div>
     </footer>
   );

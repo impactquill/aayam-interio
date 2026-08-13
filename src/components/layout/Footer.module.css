@@ -1,7 +1,81 @@
 .footer {
   background: var(--color-navy);
   color: var(--color-ivory);
-  padding: 80px 0 0;
+  padding: 120px 0 0;
+  position: relative;
+  overflow: hidden;
+  clip-path: polygon(0 4vw, 100% 0, 100% 100%, 0 100%);
+  margin-top: -4vw;
+}
+
+.watermark {
+  position: absolute;
+  bottom: -4vw;
+  left: -2vw;
+  font-family: var(--font-heading), var(--font-heading-stack);
+  font-size: 28vw;
+  font-weight: 900;
+  color: rgba(255, 255, 255, 0.02);
+  line-height: 0.8;
+  pointer-events: none;
+  z-index: 0;
+  white-space: nowrap;
+}
+
+.ctaContainer {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 40px 100px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 48px;
+  position: relative;
+  z-index: 1;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 80px;
+}
+
+.ctaText {
+  font-family: var(--font-heading), var(--font-heading-stack);
+  font-size: clamp(2rem, 5vw, 4.5rem);
+  font-weight: 300;
+  line-height: 1.1;
+}
+
+.ctaButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 56px;
+  border: 1px solid var(--color-gold);
+  color: var(--color-gold);
+  border-radius: 50px;
+  text-decoration: none;
+  font-family: var(--font-body), var(--font-body-stack);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0, 1);
+}
+
+.ctaButton:hover {
+  background: var(--color-gold);
+  color: var(--color-navy);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(198, 161, 91, 0.2);
+}
+
+.ctaArrow {
+  font-size: 1.2rem;
+  transition: transform 0.3s ease;
+}
+
+.ctaButton:hover .ctaArrow {
+  transform: translateX(6px);
 }
 
 .upper {
@@ -9,13 +83,22 @@
   margin: 0 auto;
   padding: 0 40px 64px;
   display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
   gap: 48px;
+  position: relative;
+  z-index: 1;
 }
 
 @media (max-width: 900px) {
   .upper {
     grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .ctaContainer {
+    padding-bottom: 64px;
+    margin-bottom: 48px;
   }
 }
 
@@ -84,6 +167,76 @@
   color: var(--color-ivory);
 }
 
+/* --- Newsletter & Socials --- */
+.newsletter {
+  display: flex;
+  margin-top: 32px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  max-width: 280px;
+  transition: border-color 0.3s ease;
+}
+
+.newsletter:focus-within {
+  border-color: var(--color-gold);
+}
+
+.newsInput {
+  background: transparent;
+  border: none;
+  color: var(--color-white);
+  font-family: var(--font-body), var(--font-body-stack);
+  font-size: 0.85rem;
+  padding: 12px 0;
+  width: 100%;
+  outline: none;
+}
+
+.newsInput::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.newsBtn {
+  background: transparent;
+  border: none;
+  color: var(--color-gold);
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 0 8px;
+  transition: transform 0.3s ease;
+}
+
+.newsBtn:hover {
+  transform: translateX(4px);
+}
+
+.socials {
+  display: flex;
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.socialLink {
+  font-family: var(--font-body), var(--font-body-stack);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.socialLink:hover {
+  color: var(--color-gold);
+}
+
+/* --- Address --- */
+.addressBlock {
+  margin-top: 24px;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: rgba(245, 242, 234, 0.4);
+}
+
 .lower {
   max-width: 1400px;
   margin: 0 auto;
@@ -99,4 +252,24 @@
 .copy {
   font-size: 0.75rem;
   color: rgba(245, 242, 234, 0.35);
+  position: relative;
+  z-index: 1;
+}
+
+.legalLinks {
+  display: flex;
+  gap: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.legalLink {
+  font-size: 0.75rem;
+  color: rgba(245, 242, 234, 0.35);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.legalLink:hover {
+  color: var(--color-ivory);
 }

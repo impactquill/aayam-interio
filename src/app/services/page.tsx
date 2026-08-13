@@ -89,17 +89,18 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <img 
-        src="https://images.unsplash.com/photo-1497215842964-222b430dc094?auto=format&fit=crop&q=80&w=2000"
-        alt="Architectural details" 
-        className={styles.fullWidthImage} 
-      />
-
-      <section className={styles.bottomCta}>
-        <h2 className={styles.bottomCtaTitle}>Ready to sculpt your space?</h2>
-        <Link href="/contact" className={styles.ctaButton}>
-          Commission a Project
-        </Link>
+      <section className={styles.closingSection}>
+        <div 
+          className={styles.closingParallax} 
+          style={{ backgroundImage: "url('https://images.unsplash.com/photo-1497215842964-222b430dc094?auto=format&fit=crop&q=80&w=2000')" }} 
+        />
+        <div className={styles.closingGlass}>
+          <h2 className={styles.bottomCtaTitle}>Ready to sculpt your space?</h2>
+          <p className={styles.bottomCtaSubtitle}>Experience uncompromising luxury and true dimensional design.</p>
+          <Link href="/contact" className={styles.ctaButton}>
+            Commission a Project
+          </Link>
+        </div>
       </section>
     </>
   );

@@ -11,7 +11,7 @@
 }
 
 .transparent {
-  background: transparent;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0) 100%);
 }
 
 .solid {
@@ -58,6 +58,7 @@
 
 .logoAayamLight {
   color: var(--color-white);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
 }
 
 .logoAayamDark {
@@ -121,7 +122,8 @@
 }
 
 .navLinkLight {
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
 }
 
 .navLinkLight:hover {
@@ -172,7 +174,9 @@
 
 .ctaLight {
   color: var(--color-white);
-  border-color: rgba(255, 255, 255, 0.3);
+  border-color: rgba(255, 255, 255, 0.5);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 
 .ctaLight:hover {
