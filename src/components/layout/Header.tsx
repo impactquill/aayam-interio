@@ -2,9 +2,11 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import styles from "./Header.module.css";
 
 export default function Header() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -26,11 +28,14 @@ export default function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const mode = scrolled ? "Dark" : "Light";
+  const solidRoutes = ["/terms", "/privacy", "/contact"];
+  const forceSolid = solidRoutes.includes(pathname);
+  const isSolid = forceSolid || scrolled;
+  const mode = isSolid ? "Dark" : "Light";
 
   return (
     <header
-      className={`${styles.header} ${scrolled ? styles.solid : styles.transparent}`}
+      className={`${styles.header} ${isSolid ? styles.solid : styles.transparent}`}
     >
       <div className={styles.inner}>
         <Link href="/" className={styles.logoLink}>

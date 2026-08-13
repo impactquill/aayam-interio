@@ -58,10 +58,9 @@ export default function Footer() {
           <a href="tel:+918104544368" className={styles.link}>+91 810 4544 368</a>
           
           <div className={styles.addressBlock}>
-            Mumbai Headquarters<br />
-            14th Floor, Skyline Tower<br />
-            Bandra Kurla Complex<br />
-            Mumbai 400051
+            Headquarters<br />
+            BS-716, Galaxy Diamond Plaza<br />
+            Sector 4, Greater Noida - 201016
           </div>
         </div>
       </div>
