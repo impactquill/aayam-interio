@@ -1,69 +1,100 @@
-import Image from "next/image";
+import Hero from "@/components/home/Hero";
 import styles from "./page.module.css";
+import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <>
+      <Hero />
+
+      {/* Brief intro teaser */}
+      <section className={styles.intro}>
+        <div className={styles.introInner}>
+          <div className={styles.introLabel}>
+            <span className={styles.labelLine} />
+            Excellence in Interior Architecture
+          </div>
+          <h2 className={styles.introTitle}>
+            We orchestrate environments of
+            <br />
+            unparalleled <span className={styles.italic}>grandeur</span>.
+          </h2>
+          <p className={styles.introText}>
+            As a distinguished interior architecture firm, Aayam Interio delivers
+            bespoke luxury and uncompromising quality for the world&apos;s most
+            discerning clients.
           </p>
+          <Link href="/services" className={styles.introLink}>
+            Explore Our Disciplines →
+          </Link>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+      </section>
+
+      {/* Featured projects strip */}
+      <section className={styles.featured}>
+        <div className={styles.featuredGrid}>
+          <div className={styles.featuredItem}>
+            <img
+              src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&q=80&w=800"
+              alt="Modern living space"
+              className={styles.featuredImage}
             />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            <div className={styles.featuredOverlay} />
+            <div className={styles.featuredInfo}>
+              <span className={styles.featuredCat}>Residential</span>
+              <span className={styles.featuredName}>The Walnut Residence</span>
+            </div>
+          </div>
+          <div className={styles.featuredItem}>
+            <img
+              src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=800"
+              alt="Corporate office"
+              className={styles.featuredImage}
+            />
+            <div className={styles.featuredOverlay} />
+            <div className={styles.featuredInfo}>
+              <span className={styles.featuredCat}>Corporate</span>
+              <span className={styles.featuredName}>Nexus Tech HQ</span>
+            </div>
+          </div>
+          <div className={styles.featuredItem}>
+            <img
+              src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=800"
+              alt="Glass architecture"
+              className={styles.featuredImage}
+            />
+            <div className={styles.featuredOverlay} />
+            <div className={styles.featuredInfo}>
+              <span className={styles.featuredCat}>Architectural</span>
+              <span className={styles.featuredName}>Glass & Films</span>
+            </div>
+          </div>
         </div>
-      </main>
-    </div>
+        <div className={styles.featuredFooter}>
+          <Link href="/portfolio" className={styles.viewAll}>
+            View All Projects →
+          </Link>
+        </div>
+      </section>
+
+      {/* CTA Banner */}
+      <section className={styles.ctaBanner}>
+        <img
+          src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&q=80&w=2000"
+          alt="Corporate architecture"
+          className={styles.ctaBg}
+        />
+        <div className={styles.ctaOverlay} />
+        <div className={styles.ctaContent}>
+          <h2 className={styles.ctaTitle}>Commission Your Legacy</h2>
+          <p className={styles.ctaSubtitle}>
+            Partner with our elite design consortium to realize a vision of extraordinary refinement.
+          </p>
+          <Link href="/contact" className={styles.ctaBtn}>
+            Schedule a Consultation
+          </Link>
+        </div>
+      </section>
+    </>
   );
 }

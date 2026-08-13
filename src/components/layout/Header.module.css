@@ -1,0 +1,320 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  z-index: 100;
+  transition: all 0.6s var(--ease-elegant);
+}
+
+.transparent {
+  background: transparent;
+}
+
+.solid {
+  background: rgba(245, 242, 234, 0.97);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 1px 0 rgba(11, 31, 58, 0.06);
+}
+
+.inner {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logoLink {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition: opacity 0.3s ease;
+}
+
+.logoLink:hover {
+  opacity: 0.7;
+}
+
+.logoWrap {
+  display: flex;
+  gap: 6px;
+  line-height: 1;
+}
+
+.logoAayam {
+  font-family: var(--font-heading), var(--font-heading-stack);
+  font-weight: 700;
+  font-size: 1.4rem;
+  letter-spacing: 0.15em;
+  transition: color 0.4s ease;
+}
+
+.logoAayamLight {
+  color: var(--color-white);
+}
+
+.logoAayamDark {
+  color: var(--color-navy);
+}
+
+.logoInterio {
+  font-family: var(--font-heading), var(--font-heading-stack);
+  font-weight: 600;
+  font-size: 1.4rem;
+  letter-spacing: 0.15em;
+  color: var(--color-gold);
+  transition: color 0.4s ease;
+}
+
+.logoInterioLight {
+  color: var(--color-gold);
+}
+
+.logoInterioDark {
+  color: var(--color-gold);
+}
+
+.tagline {
+  font-family: var(--font-body), var(--font-body-stack);
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  transition: color 0.4s ease;
+}
+
+.taglineLight {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.taglineDark {
+  color: var(--color-graphite);
+}
+
+.nav {
+  display: none;
+  align-items: center;
+  gap: 40px;
+}
+
+@media (min-width: 900px) {
+  .nav {
+    display: flex;
+  }
+}
+
+.navLink {
+  font-family: var(--font-body), var(--font-body-stack);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  position: relative;
+  padding: 4px 0;
+  transition: color 0.3s ease;
+}
+
+.navLinkLight {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.navLinkLight:hover {
+  color: var(--color-gold);
+}
+
+.navLinkDark {
+  color: var(--color-navy);
+}
+
+.navLinkDark:hover {
+  color: var(--color-gold);
+}
+
+.navLink::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--color-gold);
+  transition: width 0.4s var(--ease-elegant);
+}
+
+.navLink:hover::after {
+  width: 100%;
+}
+
+.cta {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 12px 28px;
+  border: 1px solid;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.4s var(--ease-elegant);
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .cta {
+    display: inline-flex;
+  }
+}
+
+.ctaLight {
+  color: var(--color-white);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.ctaLight:hover {
+  background: var(--color-gold);
+  color: var(--color-navy);
+  border-color: var(--color-gold);
+}
+
+.ctaDark {
+  color: var(--color-navy);
+  border-color: var(--color-navy);
+}
+
+.ctaDark:hover {
+  background: var(--color-navy);
+  color: var(--color-white);
+}
+
+.menuBtn {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+}
+
+@media (min-width: 900px) {
+  .menuBtn {
+    display: none;
+  }
+}
+
+.menuLine {
+  width: 24px;
+  height: 1.5px;
+  transition: background 0.3s ease;
+}
+
+.menuLineLight {
+  background: var(--color-white);
+}
+
+.menuLineDark {
+  background: var(--color-navy);
+}
+
+.dropdownWrap {
+  position: relative;
+}
+
+.dropdownWrap button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px 0;
+}
+
+.dropdownMenu {
+  position: absolute;
+  top: 100%;
+  left: -240px; /* Adjusted to keep it centered with wider width */
+  min-width: 680px;
+  background: rgba(11, 31, 58, 0.96);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 3px solid var(--color-gold);
+  border-radius: 8px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(15px);
+  transition: all 0.4s var(--ease-elegant);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px;
+  padding: 40px;
+  margin-top: 16px;
+  box-shadow: var(--shadow-float);
+}
+
+.dropdownWrap:hover .dropdownMenu,
+.dropdownWrap:hover .dropdownMenuSmall {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdownMenuSmall {
+  position: absolute;
+  top: 100%;
+  left: -20px;
+  min-width: 240px;
+  background: rgba(11, 31, 58, 0.96);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 3px solid var(--color-gold);
+  border-radius: 8px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(15px);
+  transition: all 0.4s var(--ease-elegant);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  padding: 24px;
+  margin-top: 16px;
+  box-shadow: var(--shadow-float);
+}
+
+.dropdownSection {
+  font-family: var(--font-body), var(--font-body-stack);
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  padding: 0 0 16px 0;
+  border-bottom: 1px solid rgba(198, 161, 91, 0.3); /* Subtle gold border */
+  margin-bottom: 20px;
+}
+
+.megaCol {
+  display: flex;
+  flex-direction: column;
+}
+
+.dropdownLink {
+  font-family: var(--font-body), var(--font-body-stack);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.6);
+  padding: 10px 0;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+  display: block;
+}
+
+.dropdownLink:hover {
+  color: var(--color-gold);
+  transform: translateX(6px);
+  opacity: 1;
+}

@@ -1,0 +1,144 @@
+.pageHero {
+  position: relative;
+  height: 60vh;
+  min-height: 400px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+}
+
+.heroImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(11, 31, 58, 0.8) 0%, rgba(11, 31, 58, 0.3) 100%);
+}
+
+.heroContent {
+  position: relative;
+  z-index: 2;
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 60px 40px;
+}
+
+.label {
+  font-family: var(--font-body), var(--font-body-stack);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.labelLine {
+  width: 40px;
+  height: 1px;
+  background: var(--color-gold);
+}
+
+.heroTitle {
+  font-family: var(--font-heading), var(--font-heading-stack);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 300;
+  color: var(--color-ivory);
+  line-height: 1.1;
+}
+
+.italic {
+  font-style: italic;
+  color: var(--color-gold);
+}
+
+/* Steps */
+.steps {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 100px 40px 140px;
+  display: flex;
+  flex-direction: column;
+  gap: 120px;
+}
+
+@media (max-width: 768px) {
+  .steps { padding: 60px 24px 80px; gap: 60px; }
+}
+
+.stepRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.stepRowReverse {
+  direction: rtl;
+}
+
+.stepRowReverse > * {
+  direction: ltr;
+}
+
+@media (max-width: 900px) {
+  .stepRow,
+  .stepRowReverse {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    direction: ltr;
+  }
+}
+
+.stepImageWrap {
+  overflow: hidden;
+}
+
+.stepImage {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease-elegant);
+}
+
+.stepImageWrap:hover .stepImage {
+  transform: scale(1.03);
+}
+
+.stepContent {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.stepNum {
+  font-family: var(--font-heading), var(--font-heading-stack);
+  font-size: 4rem;
+  font-weight: 300;
+  color: var(--color-stone);
+  line-height: 1;
+}
+
+.stepTitle {
+  font-family: var(--font-heading), var(--font-heading-stack);
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 400;
+  color: var(--color-navy);
+}
+
+.stepDesc {
+  font-size: 1rem;
+  line-height: 1.9;
+  color: var(--color-graphite);
+  max-width: 480px;
+}
