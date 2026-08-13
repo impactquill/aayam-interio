@@ -6,6 +6,19 @@ import styles from "./Header.module.css";
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  // Prevent scrolling when mobile menu is open
+  useEffect(() => {
+    if (menuOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "unset";
+    }
+    return () => {
+      document.body.style.overflow = "unset";
+    };
+  }, [menuOpen]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 80);
@@ -128,11 +141,36 @@ export default function Header() {
           Contact
         </Link>
 
-        <button className={styles.menuBtn} aria-label="Menu">
+        <button 
+          className={`${styles.menuBtn} ${menuOpen ? styles.menuBtnOpen : ""}`} 
+          aria-label="Menu"
+          onClick={() => setMenuOpen(!menuOpen)}
+        >
           <span className={`${styles.menuLine} ${styles[`menuLine${mode}`]}`} />
           <span className={`${styles.menuLine} ${styles[`menuLine${mode}`]}`} />
           <span className={`${styles.menuLine} ${styles[`menuLine${mode}`]}`} />
         </button>
+      </div>
+
+      {/* Mobile Drawer */}
+      <div className={`${styles.mobileDrawer} ${menuOpen ? styles.mobileDrawerOpen : ""}`}>
+        <nav className={styles.mobileNav}>
+          <Link href="/about" className={styles.mobileLink} onClick={() => setMenuOpen(false)}>About</Link>
+          
+          <div className={styles.mobileSectionTitle}>Solutions</div>
+          <Link href="/solutions/corporate" className={styles.mobileSubLink} onClick={() => setMenuOpen(false)}>Corporate</Link>
+          <Link href="/solutions/residential" className={styles.mobileSubLink} onClick={() => setMenuOpen(false)}>Residential</Link>
+          <Link href="/solutions/studio" className={styles.mobileSubLink} onClick={() => setMenuOpen(false)}>Studio</Link>
+          
+          <div className={styles.mobileSectionTitle}>Products</div>
+          <Link href="/products/wallpapers" className={styles.mobileSubLink} onClick={() => setMenuOpen(false)}>Wallpapers</Link>
+          <Link href="/products/glassfilms" className={styles.mobileSubLink} onClick={() => setMenuOpen(false)}>Glass Films</Link>
+          <Link href="/products/window-blinds" className={styles.mobileSubLink} onClick={() => setMenuOpen(false)}>Window Blinds</Link>
+          <Link href="/products/acoustic-boards" className={styles.mobileSubLink} onClick={() => setMenuOpen(false)}>Acoustic Boards</Link>
+
+          <Link href="/services" className={styles.mobileLink} onClick={() => setMenuOpen(false)}>Services</Link>
+          <Link href="/contact" className={styles.mobileLink} onClick={() => setMenuOpen(false)}>Contact</Link>
+        </nav>
       </div>
     </header>
   );

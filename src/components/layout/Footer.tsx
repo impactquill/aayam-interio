@@ -19,23 +19,24 @@ export default function Footer() {
         </div>
 
         <div className={styles.col}>
-          <div className={styles.colTitle}>Services</div>
-          <Link href="/services" className={styles.link}>Surfaces & Curation</Link>
-          <Link href="/services" className={styles.link}>Custom Woodwork</Link>
-          <Link href="/services" className={styles.link}>Curtains & Drapes</Link>
-          <Link href="/services" className={styles.link}>Color Consultation</Link>
-          <Link href="/services" className={styles.link}>Turnkey Execution</Link>
+          <div className={styles.colTitle}>Solutions</div>
+          <Link href="/solutions/corporate" className={styles.link}>Corporate</Link>
+          <Link href="/solutions/residential" className={styles.link}>Residential</Link>
+          <Link href="/solutions/studio" className={styles.link}>Studio</Link>
         </div>
 
         <div className={styles.col}>
-          <div className={styles.colTitle}>Solutions</div>
-          <Link href="/solutions/corporate" className={styles.link}>Corporate Architecture</Link>
-          <Link href="/solutions/residential" className={styles.link}>Residential Luxury</Link>
+          <div className={styles.colTitle}>Products</div>
+          <Link href="/products/wallpapers" className={styles.link}>Wallpapers</Link>
+          <Link href="/products/glassfilms" className={styles.link}>Glass Films</Link>
+          <Link href="/products/window-blinds" className={styles.link}>Window Blinds</Link>
+          <Link href="/products/acoustic-boards" className={styles.link}>Acoustic Boards</Link>
         </div>
 
         <div className={styles.col}>
           <div className={styles.colTitle}>Company</div>
-          <Link href="/about" className={styles.link}>About Us</Link>
+          <Link href="/about" className={styles.link}>About</Link>
+          <Link href="/services" className={styles.link}>Services</Link>
           <Link href="/portfolio" className={styles.link}>Portfolio</Link>
           <Link href="/process" className={styles.link}>Our Process</Link>
           <Link href="/contact" className={styles.link}>Contact</Link>
