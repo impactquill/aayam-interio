@@ -77,11 +77,18 @@ export default function PodcastStreamingPage() {
         </div>
       </section>
 
-      <section className={styles.bottomCta}>
-        <h2 className={styles.bottomCtaTitle}>Build your broadcast empire.</h2>
-        <Link href="/contact" className={styles.ctaButton}>
-          Consult Studio Experts
-        </Link>
+      <section className={styles.closingSection}>
+        <div 
+          className={styles.closingParallax} 
+          style={{ backgroundImage: "url('https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&q=80&w=2000')" }} 
+        />
+        <div className={styles.closingGlass}>
+          <h2 className={styles.bottomCtaTitle}>Build Your Broadcast Studio</h2>
+          <p className={styles.bottomCtaSubtitle}>Consult our specialized studio architects to build a broadcast-ready sanctuary.</p>
+          <Link href="/contact" className={styles.ctaButton}>
+            Get Started
+          </Link>
+        </div>
       </section>
     </>
   );

@@ -76,13 +76,6 @@ export default function WallCreativityPage() {
           <p className={styles.featureDesc}>Intelligent architectural glass treatments and custom privacy films that manipulate natural light while maintaining spatial flow.</p>
         </div>
       </section>
-
-      <section className={styles.bottomCta}>
-        <h2 className={styles.bottomCtaTitle}>Elevate your interiors.</h2>
-        <Link href="/contact" className={styles.ctaButton}>
-          Discuss Wall Creativity
-        </Link>
-      </section>
     </>
   );
 }

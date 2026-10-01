@@ -59,12 +59,6 @@ export default function CollaborativeWorkspacesPage() {
         className={styles.fullWidthImage} 
       />
 
-      <section className={styles.bottomCta}>
-        <h2 className={styles.bottomCtaTitle}>Ready to inspire your team?</h2>
-        <Link href="/contact" className={styles.ctaButton}>
-          Design Your Workspace
-        </Link>
-      </section>
     </>
   );
 }

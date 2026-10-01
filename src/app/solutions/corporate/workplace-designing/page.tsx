@@ -76,13 +76,6 @@ export default function WorkplaceDesigningPage() {
           <p className={styles.featureDesc}>Architectural lighting design that reduces fatigue, highlights key brand assets, and dramatically shifts the mood from functional to highly experiential.</p>
         </div>
       </section>
-
-      <section className={styles.bottomCta}>
-        <h2 className={styles.bottomCtaTitle}>Build your brand's physical home.</h2>
-        <Link href="/contact" className={styles.ctaButton}>
-          Start the Design Process
-        </Link>
-      </section>
     </>
   );
 }

@@ -1,8 +1,79 @@
 "use client";
 
+import { useState } from "react";
 import styles from "./contact.module.css";
 
+interface FormData {
+  name: string;
+  email: string;
+  phone: string;
+  location: string;
+  category: string;
+  message: string;
+}
+
 export default function ContactPage() {
+  const [formData, setFormData] = useState<FormData>({
+    name: "",
+    email: "",
+    phone: "",
+    location: "",
+    category: "",
+    message: "",
+  });
+
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [errorMessage, setErrorMessage] = useState("");
+
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
+  ) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setStatus("loading");
+    setErrorMessage("");
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        throw new Error(data.error || "Failed to submit enquiry.");
+      }
+
+      setStatus("success");
+      setFormData({
+        name: "",
+        email: "",
+        phone: "",
+        location: "",
+        category: "",
+        message: "",
+      });
+    } catch (err: unknown) {
+      setStatus("error");
+      if (err instanceof Error) {
+        setErrorMessage(err.message);
+      } else {
+        setErrorMessage("Something went wrong. Please try again or reach out directly.");
+      }
+    }
+  };
+
   return (
     <>
       <section className={styles.pageHero}>
@@ -58,46 +129,145 @@ export default function ContactPage() {
                   Sector 4, Greater Noida- 201016
                 </span>
               </div>
-
             </div>
           </div>
 
-          <form className={styles.form} onSubmit={(e) => e.preventDefault()}>
-            <div className={styles.formRow}>
-              <div className={styles.field}>
-                <label className={styles.fieldLabel}>Name</label>
-                <input type="text" className={styles.input} placeholder="Your full name" />
+          <form className={styles.form} onSubmit={handleSubmit}>
+            {status === "success" ? (
+              <div className={styles.alertSuccess}>
+                <h3 className={styles.alertSuccessTitle}>Enquiry Received</h3>
+                <p className={styles.alertSuccessText}>
+                  Thank you for reaching out to AAYAM INTERIO. Your details have been sent to our design studio, and our team will get in touch with you shortly.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setStatus("idle")}
+                  className={styles.resetBtn}
+                >
+                  Send Another Message
+                </button>
               </div>
-              <div className={styles.field}>
-                <label className={styles.fieldLabel}>Email</label>
-                <input type="email" className={styles.input} placeholder="your@email.com" />
-              </div>
-            </div>
-            <div className={styles.field}>
-              <label className={styles.fieldLabel}>Phone</label>
-              <input type="tel" className={styles.input} placeholder="+91 00000 00000" />
-            </div>
-            <div className={styles.field}>
-              <label className={styles.fieldLabel}>Project Type</label>
-              <select className={styles.input}>
-                <option value="">Select one</option>
-                <option>Residential Interior</option>
-                <option>Corporate / Office</option>
-                <option>Commercial / Hospitality</option>
-                <option>Renovation</option>
-                <option>Consultation Only</option>
-              </select>
-            </div>
-            <div className={styles.field}>
-              <label className={styles.fieldLabel}>Tell us about your project</label>
-              <textarea className={styles.textarea} rows={5} placeholder="Describe your space, ideas, and goals..." />
-            </div>
-            <button type="submit" className={styles.submitBtn}>
-              Send Enquiry
-            </button>
+            ) : (
+              <>
+                {status === "error" && (
+                  <div className={styles.alertError}>
+                    {errorMessage || "Unable to send enquiry. Please check your details and try again."}
+                  </div>
+                )}
+
+                <div className={styles.formRow}>
+                  <div className={styles.field}>
+                    <label className={styles.fieldLabel} htmlFor="contact-name">
+                      Name *
+                    </label>
+                    <input
+                      id="contact-name"
+                      name="name"
+                      type="text"
+                      required
+                      value={formData.name}
+                      onChange={handleChange}
+                      className={styles.input}
+                      placeholder="Your full name"
+                    />
+                  </div>
+                  <div className={styles.field}>
+                    <label className={styles.fieldLabel} htmlFor="contact-email">
+                      Email
+                    </label>
+                    <input
+                      id="contact-email"
+                      name="email"
+                      type="email"
+                      value={formData.email}
+                      onChange={handleChange}
+                      className={styles.input}
+                      placeholder="your@email.com"
+                    />
+                  </div>
+                </div>
+
+                <div className={styles.formRow}>
+                  <div className={styles.field}>
+                    <label className={styles.fieldLabel} htmlFor="contact-phone">
+                      Phone *
+                    </label>
+                    <input
+                      id="contact-phone"
+                      name="phone"
+                      type="tel"
+                      required
+                      value={formData.phone}
+                      onChange={handleChange}
+                      className={styles.input}
+                      placeholder="+91 99101 77934"
+                    />
+                  </div>
+                  <div className={styles.field}>
+                    <label className={styles.fieldLabel} htmlFor="contact-location">
+                      Location / City
+                    </label>
+                    <input
+                      id="contact-location"
+                      name="location"
+                      type="text"
+                      value={formData.location}
+                      onChange={handleChange}
+                      className={styles.input}
+                      placeholder="e.g. Mansarover Garden, Delhi"
+                    />
+                  </div>
+                </div>
+
+                <div className={styles.field}>
+                  <label className={styles.fieldLabel} htmlFor="contact-category">
+                    Project Type
+                  </label>
+                  <select
+                    id="contact-category"
+                    name="category"
+                    value={formData.category}
+                    onChange={handleChange}
+                    className={styles.input}
+                  >
+                    <option value="">Select one</option>
+                    <option value="Residential Interior">Residential Interior</option>
+                    <option value="Corporate / Office">Corporate / Office</option>
+                    <option value="Commercial / Hospitality">Commercial / Hospitality</option>
+                    <option value="Renovation">Renovation</option>
+                    <option value="Glass Film Dealers">Glass Film Dealers</option>
+                    <option value="Consultation Only">Consultation Only</option>
+                  </select>
+                </div>
+
+                <div className={styles.field}>
+                  <label className={styles.fieldLabel} htmlFor="contact-message">
+                    Tell us about your project
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    rows={5}
+                    value={formData.message}
+                    onChange={handleChange}
+                    className={styles.textarea}
+                    placeholder="Describe your space, ideas, and goals..."
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={status === "loading"}
+                  className={styles.submitBtn}
+                >
+                  {status === "loading" ? "Submitting..." : "Send Enquiry"}
+                </button>
+              </>
+            )}
           </form>
         </div>
       </section>
     </>
   );
 }
+

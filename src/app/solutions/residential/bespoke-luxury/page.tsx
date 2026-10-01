@@ -58,13 +58,6 @@ export default function BespokeLuxuryPage() {
         alt="Bespoke Luxury Estate" 
         className={styles.fullWidthImage} 
       />
-
-      <section className={styles.bottomCta}>
-        <h2 className={styles.bottomCtaTitle}>Curate your private estate.</h2>
-        <Link href="/contact" className={styles.ctaButton}>
-          Request a Consultation
-        </Link>
-      </section>
     </>
   );
 }

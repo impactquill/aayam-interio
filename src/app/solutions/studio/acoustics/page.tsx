@@ -77,11 +77,18 @@ export default function AcousticsPage() {
         </div>
       </section>
 
-      <section className={styles.bottomCta}>
-        <h2 className={styles.bottomCtaTitle}>Experience true isolation.</h2>
-        <Link href="/contact" className={styles.ctaButton}>
-          Consult Acoustic Engineers
-        </Link>
+      <section className={styles.closingSection}>
+        <div 
+          className={styles.closingParallax} 
+          style={{ backgroundImage: "url('https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&q=80&w=2000')" }} 
+        />
+        <div className={styles.closingGlass}>
+          <h2 className={styles.bottomCtaTitle}>Ready to engineer superior acoustics?</h2>
+          <p className={styles.bottomCtaSubtitle}>Let our acoustic architects assess your space and acoustic specifications.</p>
+          <Link href="/contact" className={styles.ctaButton}>
+            Schedule an Acoustic Consultation
+          </Link>
+        </div>
       </section>
     </>
   );

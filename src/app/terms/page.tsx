@@ -39,7 +39,7 @@ export default function TermsOfServicePage() {
 
         <h2>5. Warranties and Limitations of Liability</h2>
         <p>
-          AAYAM INTERIO partners with elite global artisans and manufacturers. While we facilitate warranties provided by these third-party vendors for materials and appliances, AAYAM INTERIO's liability for indirect, incidental, or consequential damages arising from the execution of the project is strictly limited to the professional fees paid for our design services.
+          AAYAM INTERIO partners with elite global artisans and manufacturers. While we facilitate warranties provided by these third-party vendors for materials and appliances, AAYAM INTERIO&apos;s liability for indirect, incidental, or consequential damages arising from the execution of the project is strictly limited to the professional fees paid for our design services.
         </p>
 
         <h2>6. Dispute Resolution</h2>

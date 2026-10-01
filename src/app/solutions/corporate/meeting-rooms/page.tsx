@@ -76,13 +76,6 @@ export default function MeetingRoomsPage() {
           <p className={styles.featureDesc}>Engineered sound isolation and acoustic paneling guarantee absolute confidentiality for your most sensitive corporate discussions.</p>
         </div>
       </section>
-
-      <section className={styles.bottomCta}>
-        <h2 className={styles.bottomCtaTitle}>Upgrade your boardrooms.</h2>
-        <Link href="/contact" className={styles.ctaButton}>
-          Consult an Architect
-        </Link>
-      </section>
     </>
   );
 }

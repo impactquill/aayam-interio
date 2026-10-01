@@ -77,12 +77,6 @@ export default function WoodenFlooringPage() {
         </div>
       </section>
 
-      <section className={styles.bottomCta}>
-        <h2 className={styles.bottomCtaTitle}>Lay the foundation of luxury.</h2>
-        <Link href="/contact" className={styles.ctaButton}>
-          Discuss Flooring Options
-        </Link>
-      </section>
     </>
   );
 }
